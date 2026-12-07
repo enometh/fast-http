@@ -46,7 +46,8 @@
   :source-extension "lisp"
   :depends-on (:fast-http
                :babel
-               :cl-syntax-interpol
+               ;; :cl-syntax-interpol
+	       :cl-interpol :named-readtables
                :xsubseq
                :prove)
   :components ((:module "t"

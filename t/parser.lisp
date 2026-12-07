@@ -9,7 +9,8 @@
         :babel))
 (in-package :fast-http-test.parser)
 
-(syntax:use-syntax :interpol)
+;; (syntax:use-syntax :interpol)
+(named-readtables:in-readtable :interpol-syntax)
 
 (plan nil)
 

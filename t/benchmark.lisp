@@ -8,7 +8,8 @@
            :run-profile))
 (in-package :fast-http-test.benchmark)
 
-(syntax:use-syntax :interpol)
+;; (syntax:use-syntax :interpol)
+(named-readtables:in-readtable :interpol-syntax)
 
 (defun run-ll-benchmark ()
   (let ((http (make-http-request))

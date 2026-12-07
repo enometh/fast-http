@@ -12,7 +12,8 @@
                 :collect))
 (in-package :fast-http-test.multipart-parser)
 
-(syntax:use-syntax :interpol)
+;; (syntax:use-syntax :interpol)
+(named-readtables:in-readtable :interpol-syntax)
 
 (plan nil)
 

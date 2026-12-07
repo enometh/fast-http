@@ -10,7 +10,8 @@
                 :ensure-list))
 (in-package :fast-http-test)
 
-(syntax:use-syntax :interpol)
+;; (syntax:use-syntax :interpol)
+(named-readtables:in-readtable :interpol-syntax)
 
 (plan nil)
 
