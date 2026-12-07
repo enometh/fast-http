@@ -566,19 +566,23 @@ headers) keep the line's leading whitespace, as before."
      (or (with-octets-parsing (data :start start :end end)
            (skip* #\Space #\Tab)
            (let ((value-start (pos)))
-             (skip* (not #\Return))
-             (advance)
-             (skip #\Newline)
+	     (skip-until (lambda (c) (member c (list* +cr+ (if *loose-crlf* (list +lf+))))))
+	     (assert (pos))
+	     (when (or (setq loose-crlf-p nil)
+		      (= (current) +cr+)
+		      (and *loose-crlf*
+			   (setq loose-crlf-p (= (current) +lf+))))
+		 (unless loose-crlf-p
+		   (advance))
+		 (skip #\Newline))
              ;; Both callbacks fire only once the line is complete, so a line
              ;; parsed again after the end of the data never adds a second SP.
              (callback-data :header-value http callbacks +space-octets+ 0 1)
-             (callback-data :header-value http callbacks data value-start (- (pos) 2))
+             (callback-data :header-value http callbacks data value-start (- (pos) (if loose-crlf-p  1 2)))
              (pos)))
          (error 'eof)))
     (t
      (parse-header-value http callbacks data start end))))
-
-(defun-speedy parse-header-line (http callbacks data start end)
 
 ;; speedy
 (defun-careful parse-header-line (http callbacks data start end)
